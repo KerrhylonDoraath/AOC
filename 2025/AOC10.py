@@ -55,8 +55,20 @@ def match(mTarget, mState, buttonList):
     for button in buttonList:
         switch(button, mState)
         if mState == mTarget:
+            switch(button, mState)
             return True
         switch(button, mState)
+    return False
+
+def depthTest(depth, mState, mButtons, mTarget):
+    if depth != 0:
+        for button in mButtons:
+            switch(button, mState)
+            if depthTest(depth-1, mState, mButtons, mTarget):
+                return True
+            switch(button, mState)
+    if match(mTarget, mState, mButtons):
+        return True
     return False
 
 def aoc10():
@@ -78,19 +90,14 @@ def aoc10():
         mIndex = 0
         TOTAL = 0
         for target in TARGETS:
-            passes = 1
-            mState  =["." for x in range(len(target))]
-            if match(target, mState, BUTTONS[mIndex]):
-                print("Cool!")
-            else:
+            mState = ["." for x in target]
+            passes = 0
+            while not depthTest(passes, mState, BUTTONS[mIndex], target):
                 passes += 1
-                for x in BUTTONS[mIndex]:
-                    switch(x, mState)
-                    if match(target, mState, BUTTONS[mIndex]):
-                        print("Cool")
-                        breakpoint()
-                    else:
-                        switch(x, mState)
+            mIndex += 1
+            passes += 1
+            TOTAL += passes
+        print(TOTAL)
 
 ##hold on I've been thinking about this all wrong
 ##This is effectively an XOR system
