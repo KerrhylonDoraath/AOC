@@ -6,3 +6,11 @@ They say dragons don't celebrate Christmas. And that's because we (I) don't. But
 I do not hoard gold, I hoard scripts. Particularly of the python variant, and as such a lot of my AOC is written in python.
 
 https://adventofcode.com/2025
+
+## 2026
+
+One year onwards, I do plan on completing the challenges this year. Most of my solutions will again be in python but if I get bored waiting I might move into C.
+
+[2026 solutions](2026/)
+
+https://adventofcode.com/2026
