@@ -60,7 +60,6 @@ def AOC3(inputList: str):
                 startX += 1
             startX = 0
             startY += 1
-        print(f"{offsetAdd+1}x{offsetAdd+1} squares added: {squareCountThisFrame}")
         offsetAdd += 1
         startY = 0
         squareCount += squareCountThisFrame
@@ -83,7 +82,6 @@ def AOC32(inputList: str):
                 startX += 1
             startX = 0
             startY += 1
-        print(f"{offsetAdd+1}x{offsetAdd+1} squares added: {squareCountThisFrame}")
         offsetAdd += 1
         startY = 0
         squareCount += squareCountThisFrame
