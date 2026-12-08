@@ -82,16 +82,17 @@ def getRepr(inputSet: list):
             actions.append(parsed)        
     powsetMax = 2
     possibleActions = constructPowset(powsetMax, numbers+actions)
+
+    newPowerSet = constructPowset(3, numbers+actions)
     
     finishedSet = []
-    for item in numbers:
-        finishedSet += [[item]]
-        finishedSet += zipper(item, possibleActions)
-    print(len(finishedSet))
-    for item in finishedSet:
-        print(item)
+    for item in newPowerSet:
+        if type(item) == str:
+            finishedSet += [[item]]
+        else:
+            finishedSet += [item]
     return finishedSet
-    
+
 def replace(entryString: str, itemToReplace: str, replacement: str) -> str:
     doneString = ""
     for item in entryString:
@@ -108,7 +109,7 @@ def AOC5(inputList: list):
     largeTotal = 0
     foundSet = []
     for item in parsedSet:
-        total = ""
+        total = "0"
         for entry in item:
             if len(entry) == 1:
                 total += entry
@@ -133,21 +134,56 @@ def AOC5(inputList: list):
                 total = total[1:]
             else:
                 break
-
-        print(f"{item} -> {total}")
-
-        """if str(total) not in foundSet:
-            foundSet.append(total)
-            largeTotal += int(total)"""
-        largeTotal += int(total, base=10)
-
+        if str(total) not in foundSet:
+            foundSet.append(str(total))
+            largeTotal += int(total)
             
-    print(sorted([int(x) for x in foundSet]))
-    print(sum(sorted([int(x) for x in foundSet])))
     print(largeTotal)
 
 def AOC52(inputList: list):
-    pass
+    tokenSet = inputList[0].split(" ")
+    parsedSet = []
+    for item in tokenSet:
+        parsedSet.append(removeBrackets(item))
+    pastResults = ["0"]
+    startingNumber = []
+    searchQueue = ["0"]
+
+
+    while len(searchQueue) > 0:
+        number = searchQueue.pop(0)
+        for entry in parsedSet:
+            total = number
+            if len(entry) == 1:
+                if len(total) < 4:
+                    if total == "0":
+                        total = entry
+                    else:
+                        total += entry
+            elif entry[0] == "*":
+                nextValue = int(total) * int(entry[1])
+                if len(str(nextValue)) <= 4:
+                    total = str(nextValue)
+            elif entry[0] == "/":
+                nextValue = int(int(total) / int(entry[1]))
+                total = str(nextValue)
+            elif entry[1:3] == "->":
+                total = replace(total, entry[0], entry[3])
+            elif entry == "oct":
+                prospect = oct(int(total))[2:]
+                if len(prospect) < 5:
+                    total = prospect
+            elif entry == "bksp":
+                total = total[:-1]
+                if total == "":
+                    total = "0"
+            else:
+                pass
+            if total not in pastResults:
+                pastResults.append(total)
+                searchQueue.append(total)
+    breakpoint()
+    print(sum([int(x) for x in pastResults]))
 
 inputList = getInput("aoc51.txt")
 AOC5(inputList)
